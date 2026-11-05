@@ -25,4 +25,4 @@ class KeyboardService : InputMethodService() {
     private val clipboard by lazy { getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
 
     override fun onCreateInputView(): View {
-        root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgrou
+                root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(222, 226, 233)); setPadding(3, 4, 3, 6) }
