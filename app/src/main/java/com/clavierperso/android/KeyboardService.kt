@@ -70,7 +70,7 @@ class KeyboardService : InputMethodService() {
             row("⇧", *"wxcvbn".map { if (caps) it.uppercase() else it.toString() }.toTypedArray(), "⌫")
         }
         val bottom = LinearLayout(this)
-        bottom.addView(button(if (symbols) "ABC" else "?123") { symbols = !symbols; redraw() })
+                bottom.addView(button(if (symbols) "ABC" else "?123", 1.6f) { symbols = !symbols; redraw() })
         val emoji = button(recent.firstOrNull() ?: "😀") { insertEmoji(recent.firstOrNull() ?: "😀") }
         emoji.setOnLongClickListener { showEmoji(); true }
         bottom.addView(emoji)
@@ -119,6 +119,6 @@ class KeyboardService : InputMethodService() {
         val line = LinearLayout(this)
         line.addView(button("← Retour") { redraw() })
         root?.addView(line)
-        root?.addView(TextView(this).apply { text = "Clavier AZERTY • Emoji récent • Mode une main\nVersion prototype 0.1"; textSize = 17f; setPadding(16, 16, 16, 16) })
+        root?.addView(TextView(this).apply { text = "Clavier AZERTY • Emoji récent • Mode une main\nVersion prototype 0.2"; textSize = 17f; setPadding(16, 16, 16, 16) })
     }
 }
