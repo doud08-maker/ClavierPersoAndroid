@@ -29,10 +29,10 @@ class KeyboardService : InputMethodService() {
         redraw()
         return root!!
     }
-
-    private fun button(label: String, weight: Float = 1f, action: () -> Unit): Button = Button(this).apply {
+        private fun button(label: String, weight: Float = 1f, action: () -> Unit): Button = Button(this).apply {
         text = label; textSize = 18f; isAllCaps = false; setTextColor(Color.rgb(30, 34, 43));
         setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.WHITE))
+        minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0; setPadding(0, 0, 0, 0); includeFontPadding = false
         layoutParams = LinearLayout.LayoutParams(0, 52.dp, weight).apply { setMargins(2, 2, 2, 2) }
         setOnClickListener { action() }
     }
