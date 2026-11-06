@@ -24,14 +24,16 @@ class KeyboardService : InputMethodService() {
     private val recent by lazy { mutableListOf<String>().apply { addAll(prefs.getString("recent", "😀,😂,❤️,👍,😍")!!.split(",")) } }
     private val clipboard by lazy { getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
 
-        override fun onCreateInputView(): View {
+    override fun onCreateInputView(): View {
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(222, 226, 233)); setPadding(3, 4, 3, 6) }
         redraw()
         return root!!
     }
-        private fun button(label: String, weight: Float = 1f, action: () -> Unit): Button = Button(this).apply {
+
+    private fun button(label: String, weight: Float = 1f, action: () -> Unit): Button = Button(this).apply {
         text = label; textSize = 18f; isAllCaps = false; setTextColor(Color.rgb(30, 34, 43));
         setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.WHITE))
+        minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0; setPadding(0, 0, 0, 0); includeFontPadding = false
         layoutParams = LinearLayout.LayoutParams(0, 52.dp, weight).apply { setMargins(2, 2, 2, 2) }
         setOnClickListener { action() }
     }
@@ -52,7 +54,7 @@ class KeyboardService : InputMethodService() {
             else -> { currentInputConnection?.commitText(if (caps) key.uppercase() else key, 1); if (caps) { caps = false; redraw() } }
         }
     }
-        private fun redraw() {
+    private fun redraw() {
         root?.removeAllViews()
         val toolbar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         toolbar.addView(button("📋") { showClipboard() })
@@ -70,7 +72,7 @@ class KeyboardService : InputMethodService() {
             row("⇧", *"wxcvbn".map { if (caps) it.uppercase() else it.toString() }.toTypedArray(), "⌫")
         }
         val bottom = LinearLayout(this)
-                bottom.addView(button(if (symbols) "ABC" else "?123", 1.6f) { symbols = !symbols; redraw() })
+        bottom.addView(button(if (symbols) "ABC" else "?123", 1.6f) { symbols = !symbols; redraw() })
         val emoji = button(recent.firstOrNull() ?: "😀") { insertEmoji(recent.firstOrNull() ?: "😀") }
         emoji.setOnLongClickListener { showEmoji(); true }
         bottom.addView(emoji)
@@ -79,6 +81,7 @@ class KeyboardService : InputMethodService() {
         bottom.addView(button(".") { press(".") })
         bottom.addView(button("⏎") { press("⏎") })
         root?.addView(bottom)
+        // Mode une main : on décale le clavier vers la droite avec un padding (évite de toucher aux layoutParams, nuls au démarrage)
         val side = if (oneHand) (resources.displayMetrics.widthPixels * .24f).toInt() else 3
         root?.setPadding(side, 4, 3, 6)
     }
